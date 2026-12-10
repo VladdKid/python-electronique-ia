@@ -3,6 +3,10 @@
 Usage :
     python tools/build_notebooks.py            # convertit tous les fichiers de sources/
     python tools/build_notebooks.py --execute  # convertit puis exécute chaque notebook
+
+Deux arbres de sortie : sources/nn_titre.py va dans notebooks/, et
+sources/exercices/... va dans exercices/ (mêmes sous-dossiers, donc
+sources/exercices/corriges/x.py -> exercices/corriges/x.ipynb).
 """
 
 from __future__ import annotations
@@ -84,6 +88,14 @@ def parse(source: str) -> list[dict]:
     return nb_cells
 
 
+def cible(source_file: Path) -> Path:
+    """Chemin de sortie d'un source : notebooks/ pour le cours, exercices/ pour la séance."""
+    rel = source_file.relative_to(SRC)
+    if rel.parts[0] == "exercices":
+        return (ROOT / "exercices" / Path(*rel.parts[1:])).with_suffix(".ipynb")
+    return OUT / f"{source_file.stem}.ipynb"
+
+
 def build(source_file: Path) -> Path:
     cells = parse(source_file.read_text(encoding="utf-8"))
     notebook = {
@@ -95,8 +107,8 @@ def build(source_file: Path) -> Path:
         "nbformat": 4,
         "nbformat_minor": 5,
     }
-    OUT.mkdir(exist_ok=True)
-    target = OUT / f"{source_file.stem}.ipynb"
+    target = cible(source_file)
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(notebook, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return target
 
@@ -117,7 +129,7 @@ def main() -> int:
     parser.add_argument("files", nargs="*")
     args = parser.parse_args()
 
-    sources = [SRC / f for f in args.files] if args.files else sorted(SRC.glob("*.py"))
+    sources = [SRC / f for f in args.files] if args.files else sorted(SRC.rglob("*.py"))
     if not sources:
         print(f"Aucune source trouvée dans {SRC}")
         return 1

@@ -130,6 +130,24 @@ produites disparaissent à la fin de la session Colab.
 > pas compatible avec ce cours : PyTorch n'y est pas disponible, donc les
 > notebooks 11 et 12 ne peuvent pas s'exécuter.
 
+## Les quatre exercices de la séance
+
+Les exercices du TD sont des notebooks, dans le même dépôt et avec les mêmes
+données que les figures du diaporama : un élève qui obtient un `[OK]` dans un
+notebook retrouve le chiffre affiché en séance.
+
+| # | Exercice | Énoncé | Corrigé exécuté |
+|---|----------|--------|-----------------|
+| 1 | Classification et matrice de confusion | [Colab](https://colab.research.google.com/github/VladdKid/python-electronique-ia/blob/main/exercices/exercice_1_classification.ipynb) | [Colab](https://colab.research.google.com/github/VladdKid/python-electronique-ia/blob/main/exercices/corriges/corrige_1_classification.ipynb) |
+| 2 | Régression : MAE, RMSE, R² | [Colab](https://colab.research.google.com/github/VladdKid/python-electronique-ia/blob/main/exercices/exercice_2_regression.ipynb) | [Colab](https://colab.research.google.com/github/VladdKid/python-electronique-ia/blob/main/exercices/corriges/corrige_2_regression.ipynb) |
+| 3 | Non supervisé : k-moyennes, silhouette, anomalies | [Colab](https://colab.research.google.com/github/VladdKid/python-electronique-ia/blob/main/exercices/exercice_3_non_supervise.ipynb) | [Colab](https://colab.research.google.com/github/VladdKid/python-electronique-ia/blob/main/exercices/corriges/corrige_3_non_supervise.ipynb) |
+| 4 | Réseaux : descente à la main, puis empilement | [Colab](https://colab.research.google.com/github/VladdKid/python-electronique-ia/blob/main/exercices/exercice_4_reseaux.ipynb) | [Colab](https://colab.research.google.com/github/VladdKid/python-electronique-ia/blob/main/exercices/corriges/corrige_4_reseaux.ipynb) |
+
+Les versions élèves s'exécutent **sans rien remplir** : une étape non faite affiche le
+repère attendu au lieu de planter, ce qui permet de lancer tout le notebook et de voir
+immédiatement ce qui reste à écrire. Les badges Binder de chaque exercice figurent dans
+[`exercices/README.md`](exercices/README.md), avec le barème et la liste des données.
+
 ## Modifier le cours (enseignants)
 
 Les notebooks sont générés depuis les fichiers `sources/*.py`, écrits au
@@ -214,6 +232,9 @@ Les figures exportées vont dans `figures/`, les modèles entraînés dans
 ```
 .
 ├── notebooks/                 # les 12 notebooks, prêts à l'emploi
+├── exercices/                 # les 4 exercices du TD + leurs corrigés
+│   ├── README.md              # liens Colab / Binder, barème, données
+│   └── corriges/              # les 4 corrigés, sorties comprises
 ├── sources/                   # sources éditables (format percent)
 ├── data/                      # jeux de données simulés
 ├── scripts/
